@@ -84,5 +84,7 @@ properties:
       default: Internal
       description: >
           Indicates the authentication backend of the user. Internal for locally
-          managed users, LDAP for OpenLDAP authenticated users, and AD for
-          Active Directory authenticated users.
+          managed users, LDAP for OpenLDAP authenticated users, AD for Active
+          Directory authenticated users, and Bootstrap for locally managed
+          bootstrap accounts created by Redfish Host Interface credential
+          bootstrapping.

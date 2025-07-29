@@ -197,6 +197,13 @@ enumerations:
           - name: AD
             description: >
                 User authenticated via Active Directory.
+          - name: Bootstrap
+            description: >
+                Locally managed user created by the Redfish Host Interface
+                credential bootstrapping mechanism described in DSP0270. Such
+                accounts are created on request from the host through the IPMI
+                (Get bootstrap account credentials) command, and are removed
+                when the service handling them or the host is reset.
 
 properties:
     - name: AllPrivileges

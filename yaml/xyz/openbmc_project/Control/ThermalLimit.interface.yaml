@@ -1,0 +1,48 @@
+description: >
+    Define DCMI thermal-limit configuration for inlet-temperature monitoring.
+    The Settings service exposes and persists these properties for the DCMI
+    Set/Get IPMI commands. A platform thermal-management application consumes
+    the configuration to apply the threshold and exception action.
+
+properties:
+    - name: ExceptionAction
+      type: enum[self.ExceptionActions]
+      default: NoAction
+      description: >
+          The DCMI exception action to take when the inlet-temperature limit is
+          exceeded. NoAction disables the DCMI thermal limit.
+    - name: TemperatureLimit
+      type: double
+      default: 0.0
+      description: >
+          The inlet-temperature threshold, in units defined by the
+          corresponding sensor's SDR record. The default value of 0.0 is an
+          initial value, not an unset marker; the limit is disabled while
+          ExceptionAction is NoAction.
+    - name: ExceptionTime
+      type: uint64
+      default: 0
+      description: >
+          The duration before the exception action is taken, in microseconds.
+          The DCMI command represents this interval in seconds. The default
+          value of 0 is an initial zero-length interval, not an unset marker;
+          with ExceptionAction set to NoAction, no exception action is taken.
+
+enumerations:
+    - name: ExceptionActions
+      description: >
+          Possible exception actions when the thermal limit is exceeded.
+      values:
+          - name: NoAction
+            description: >
+                No DCMI exception action is enabled; the thermal limit is
+                disabled.
+          - name: LoggingSEL
+            description: >
+                Log event to SEL.
+          - name: HardPowerOff
+            description: >
+                Hard power off the system.
+          - name: HardPowerOffAndLoggingSEL
+            description: >
+                Hard power off the system and log event to SEL.

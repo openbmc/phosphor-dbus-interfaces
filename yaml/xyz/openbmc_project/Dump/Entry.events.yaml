@@ -1,0 +1,21 @@
+version: 1.0.0
+
+events:
+    - name: PlatformCrashDump
+      metadata:
+          - name: Source
+            description: >
+                The object associated with the crashed component.
+            type: object_path
+            primary: true
+          - name: DumpEntry
+            description: >
+                The D-Bus object path of the dump entry containing the generated
+                crash dump.
+            type: object_path
+            primary: true
+      en:
+          description:
+              A platform or component crash occurred and a diagnostic dump was
+              generated.
+          message: "Crash dump '{DumpEntry}' was generated for '{Source}'."

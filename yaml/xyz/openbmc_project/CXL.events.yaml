@@ -1,0 +1,178 @@
+version: 1.0.0
+
+description: >
+    Events indicating that a CXL memory device reported an event record (CXL
+    r3.1 section 8.2.9.2).
+
+errors:
+    - name: MediaError
+      severity: error
+      metadata:
+          - name: Device
+            type: object_path
+            primary: true
+            description: The inventory object of the CXL device.
+          - name: ErrorType
+            type: string
+            primary: true
+            description: The type of media error, such as a media ECC error.
+          - name: FailureData
+            type: string
+            description: An [optional] set of additional failure data.
+      en:
+          description: A CXL device reported an error on its memory media.
+          message: "Device {Device} reported a media error: {ErrorType}."
+      errno: EIO
+
+    - name: DataPathError
+      severity: error
+      metadata:
+          - name: Device
+            type: object_path
+            primary: true
+            description: The inventory object of the CXL device.
+          - name: FailureData
+            type: string
+            description: An [optional] set of additional failure data.
+      en:
+          description:
+              A CXL device reported an error on a data path between its
+              controller and its memory media.
+          message: Device {Device} reported a data path error.
+      errno: EIO
+
+    - name: AccessViolation
+      severity: error
+      metadata:
+          - name: Device
+            type: object_path
+            primary: true
+            description: The inventory object of the CXL device.
+          - name: ErrorType
+            type: string
+            primary: true
+            description:
+                The type of access violation, such as a TE state violation.
+          - name: FailureData
+            type: string
+            description: An [optional] set of additional failure data.
+      en:
+          description:
+              A CXL device blocked an access that violated its security state.
+          message: "Device {Device} reported an access violation: {ErrorType}."
+      errno: EACCES
+
+    - name: MediaStatusDegraded
+      severity: error
+      metadata:
+          - name: Device
+            type: object_path
+            primary: true
+            description: The inventory object of the CXL device.
+          - name: Status
+            type: string
+            primary: true
+            description: The media status reported by the device.
+      en:
+          description:
+              A CXL device reported that its media status changed from normal,
+              such as not ready or a loss of write persistency or data.
+          message: "Device {Device} media status is degraded: {Status}."
+      errno: EIO
+
+    - name: DeviceHealthDegraded
+      severity: error
+      metadata:
+          - name: Device
+            type: object_path
+            primary: true
+            description: The inventory object of the CXL device.
+          - name: Status
+            type: string
+            primary: true
+            description:
+                The health status, life used and temperature levels reported by
+                the device that are not normal.
+      en:
+          description:
+              A CXL device reported that its health changed from normal, such as
+              maintenance needed or a life used or temperature level reaching
+              its warning threshold.
+          message: "Device {Device} health is degraded: {Status}."
+      errno: EIO
+
+    - name: ConfigurationDataError
+      severity: error
+      metadata:
+          - name: Device
+            type: object_path
+            primary: true
+            description: The inventory object of the CXL device.
+          - name: FailureData
+            type: string
+            description: An [optional] set of additional failure data.
+      en:
+          description:
+              A CXL device reported that the configuration data of its memory
+              media, such as the SPD, is invalid or unsupported.
+          message: Device {Device} reported a configuration data error.
+      errno: EINVAL
+
+    - name: DeviceInternalError
+      severity: error
+      metadata:
+          - name: Device
+            type: object_path
+            primary: true
+            description: The inventory object of the CXL device.
+          - name: ErrorType
+            type: string
+            primary: true
+            description:
+                The type of internal error, such as a power management fault.
+          - name: FailureData
+            type: string
+            description: An [optional] set of additional failure data.
+      en:
+          description: A CXL device reported an error in one of its components.
+          message: "Device {Device} reported an internal error: {ErrorType}."
+      errno: EIO
+
+    - name: MemorySparingFailed
+      severity: error
+      metadata:
+          - name: Device
+            type: object_path
+            primary: true
+            description: The inventory object of the CXL device.
+          - name: FailureData
+            type: string
+            description:
+                An [optional] set of additional failure data, such as the reason
+                sparing failed.
+      en:
+          description: A CXL device failed to perform memory sparing.
+          message: Device {Device} failed to perform memory sparing.
+      errno: EIO
+
+events:
+    - name: MediaStatusNormal
+      metadata:
+          - name: Device
+            type: object_path
+            primary: true
+            description: The inventory object of the CXL device.
+      en:
+          description:
+              A CXL device reported that its media status returned to normal.
+          message: Device {Device} media status is normal.
+
+    - name: DeviceHealthNormal
+      metadata:
+          - name: Device
+            type: object_path
+            primary: true
+            description: The inventory object of the CXL device.
+      en:
+          description: A CXL device reported that its health returned to normal.
+          message: Device {Device} health is normal.

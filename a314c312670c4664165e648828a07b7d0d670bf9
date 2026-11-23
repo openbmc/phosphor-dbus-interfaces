@@ -24,6 +24,30 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "722b64cd_fa3380af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002762
+      },
+      "writtenOn": "2026-11-23T09:03:15Z",
+      "side": 1,
+      "message": "Updated the commit message to clarify the roles: the Settings service exposes and persists the D-Bus object, phosphor-host-ipmid reads and writes it for the DCMI Set/Get commands, and a platform thermal-management application is expected to consume the settings. Enforcement is outside this interface change.",
+      "parentUuid": "2c0e6e85_f44030a3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 60
+      },
+      "revId": "a314c312670c4664165e648828a07b7d0d670bf9",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "190e3711_8982432a",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-10-25T14:43:56Z",
       "side": 1,
       "message": "Do we see this interface as IPMI/DCMI specific or a generic thermal limit provisioning interface?",
+      "range": {
+        "startLine": 2,
+        "startChar": 25,
+        "endLine": 2,
+        "endChar": 54
+      },
+      "revId": "a314c312670c4664165e648828a07b7d0d670bf9",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61666f48_90dfb631",
+        "filename": "yaml/xyz/openbmc_project/Control/ThermalLimit.interface.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002762
+      },
+      "writtenOn": "2026-11-23T09:03:15Z",
+      "side": 1,
+      "message": "This interface is intended for DCMI thermal-limit configuration, not as a generic thermal-limit provisioning interface. I clarified that in the interface description.",
+      "parentUuid": "190e3711_8982432a",
       "range": {
         "startLine": 2,
         "startChar": 25,
@@ -64,6 +112,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c35c33_917611a7",
+        "filename": "yaml/xyz/openbmc_project/Control/ThermalLimit.interface.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002762
+      },
+      "writtenOn": "2026-11-23T09:03:15Z",
+      "side": 1,
+      "message": "NoAction represents the DCMI state where no exception action is enabled, so the thermal limit is disabled. It is not a request to fall back to another system behavior, so I have not added a separate enum value. The current IPMI Set handler rejects 0x00; changing that behavior is outside this interface-description update.",
+      "parentUuid": "04cb4878_7abea2a5",
+      "revId": "a314c312670c4664165e648828a07b7d0d670bf9",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55e7105d_e32143ab",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-10-25T14:43:56Z",
       "side": 1,
       "message": "This temperature is of what?",
+      "revId": "a314c312670c4664165e648828a07b7d0d670bf9",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8f1868_90678896",
+        "filename": "yaml/xyz/openbmc_project/Control/ThermalLimit.interface.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002762
+      },
+      "writtenOn": "2026-11-23T09:03:15Z",
+      "side": 1,
+      "message": "Clarified that this is an inlet-temperature threshold and that its units are defined by the corresponding sensor’s SDR record, rather than always being degrees Celsius. The current D-Bus object does not provide separate settings per entity ID/instance.",
+      "parentUuid": "55e7105d_e32143ab",
       "revId": "a314c312670c4664165e648828a07b7d0d670bf9",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -98,6 +182,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f01c71_c4fe87ab",
+        "filename": "yaml/xyz/openbmc_project/Control/ThermalLimit.interface.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002762
+      },
+      "writtenOn": "2026-11-23T09:03:15Z",
+      "side": 1,
+      "message": "Clarified that 0.0 is the initial value, not an “unset” marker. The limit is disabled while ExceptionAction is NoAction; if an action is configured, 0.0 is the threshold value.",
+      "parentUuid": "323c5d64_188093c2",
+      "revId": "a314c312670c4664165e648828a07b7d0d670bf9",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3db7799f_76cde42f",
@@ -111,6 +213,24 @@
       "writtenOn": "2026-10-25T14:43:56Z",
       "side": 1,
       "message": "What does the default imply?",
+      "revId": "a314c312670c4664165e648828a07b7d0d670bf9",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177afd40_446281b4",
+        "filename": "yaml/xyz/openbmc_project/Control/ThermalLimit.interface.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002762
+      },
+      "writtenOn": "2026-11-23T09:03:15Z",
+      "side": 1,
+      "message": "Clarified that D-Bus stores the interval in microseconds while the DCMI command uses seconds. The default 0 is a zero-length interval, not an “unset” marker; with NoAction, no exception action is taken.",
+      "parentUuid": "3db7799f_76cde42f",
       "revId": "a314c312670c4664165e648828a07b7d0d670bf9",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }

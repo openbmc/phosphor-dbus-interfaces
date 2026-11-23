@@ -64,3 +64,11 @@ associations:
       reverse_name: controlling
       required_endpoint_interfaces:
           - xyz.openbmc_project.Control.Power.Cap
+    - name: accessing
+      description: >
+          Objects that implement Accelerator can optionally implement the
+          accessing association to provide links to the Dimm objects the
+          accelerator accesses.
+      reverse_name: accessed_by
+      required_endpoint_interfaces:
+          - xyz.openbmc_project.Inventory.Item.Dimm

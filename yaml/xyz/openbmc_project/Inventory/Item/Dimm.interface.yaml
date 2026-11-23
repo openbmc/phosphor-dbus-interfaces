@@ -269,3 +269,14 @@ enumerations:
           - name: Die
             description: >
                 A die within a package.
+
+associations:
+    - name: accessed_by
+      description: >
+          Objects that implement Dimm can optionally implement the accessed_by
+          association to provide links to the Cpu or Accelerator that access
+          this memory.
+      reverse_name: accessing
+      required_endpoint_interfaces:
+          - xyz.openbmc_project.Inventory.Item.Cpu
+          - xyz.openbmc_project.Inventory.Item.Accelerator

@@ -16,6 +16,24 @@
       "message": "Inventory items are usually in the inventory/ naemspace, why is this different?",
       "revId": "10abc5cac7bc54cf132a3f74f07f8d75d01e2ce0",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2cca6e9_bfd04277",
+        "filename": "yaml/xyz/openbmc_project/Inventory/Item/TrustedComponent.interface.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003181
+      },
+      "writtenOn": "2026-11-24T10:34:55Z",
+      "side": 1,
+      "message": "I followed the path from the merged design doc: /xyz/openbmc_project/trusted_components/{trusted_component_id}\nhttps://gerrit.openbmc.org/c/openbmc/docs/+/83171\nWill check the impact of moving it under /xyz/openbmc_project/inventory and update here , Thanks",
+      "parentUuid": "932550e3_752dee9f",
+      "revId": "10abc5cac7bc54cf132a3f74f07f8d75d01e2ce0",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }

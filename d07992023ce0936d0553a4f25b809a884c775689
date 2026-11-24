@@ -123,6 +123,24 @@
       "parentUuid": "354a3f7d_12f3ebb2",
       "revId": "d07992023ce0936d0553a4f25b809a884c775689",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7acaebcc_b69c813b",
+        "filename": "yaml/xyz/openbmc_project/Inventory/Item/NetworkInterface.interface.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-11-24T11:39:48Z",
+      "side": 1,
+      "message": "\u003e Then i suppose this model doesn\u0027t reflect your usecase as both mac address are under same interface. I am wondering if it would make sense to add the name property to interface and let EM create two different entries on two different object paths if name property is present.\n\nI don\u0027t believe we need to add special properties to D-Bus interfaces to determine their placement. If `Name` has a meaning in the context of the network interface sure why not but it should not be used to determine the object path.\n\nThat\u0027s an implementation from EM configuration interfaces, not a design pattern for D-Bus interfaces in general.\n\nhttps://github.com/openbmc/phosphor-dbus-interfaces/blob/ba0d5ba0eda186646755768aee266ba0bcb98ae2/yaml/xyz/openbmc_project/Configuration/README.md\n\n\u003e Any types andproperty names here should not be used as a patterns to emulate elsewhere in the tree.\n\nIf we would design it with extra `Name` property then any time EM needs to expose two instances of an interface on a board then we would need to modify the interface and add `Name` property even if no consumer makes use of it, spamming D-Bus with unused properties.\n\n\u003e and let EM create two different entries on two different object paths if name property is present.\n\nThis distinction of placing it either below or on the entity itself sounds like it would create trouble for consumers who then need to figure out each case to determine which board the network interface belongs to.\n\nWould it be possible to handle this per-interface such that a given interface is either expected to be on the object path of the entity itself or on an object path below it? That would allow consumer services to determine the entity it belongs to without having to handle multiple cases.",
+      "parentUuid": "c2ccf3b6_93e12173",
+      "revId": "d07992023ce0936d0553a4f25b809a884c775689",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fb4ea9_97407387",
+        "filename": "yaml/xyz/openbmc_project/CXL/CCI.events.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002522
+      },
+      "writtenOn": "2026-11-24T01:47:12Z",
+      "side": 1,
+      "message": "Thanks. I removed the per-severity events. The severity is now set in the producer with the overrideLevel.\nI also dropped the CCI-specific events. Following the existing events files, the events are now CXL-specific (xyz.openbmc_project.CXL) and named for what happened.",
+      "parentUuid": "d53acc15_bd6b416f",
+      "revId": "eec6fd3c61a8c27e01f35b0a06ef384e8c511696",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bff24fd_744dd6ed",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-11-18T22:21:03Z",
       "side": 1,
       "message": "why do we need this? I suspect it already generates a PDI event.",
+      "revId": "eec6fd3c61a8c27e01f35b0a06ef384e8c511696",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9c431d_5558e048",
+        "filename": "yaml/xyz/openbmc_project/CXL/CCI/Event.interface.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002522
+      },
+      "writtenOn": "2026-11-24T01:47:12Z",
+      "side": 1,
+      "message": "I added this signal in case another service would need it, but nothing uses it now, so I removed it. Thanks for pointing it out.",
+      "parentUuid": "4bff24fd_744dd6ed",
       "revId": "eec6fd3c61a8c27e01f35b0a06ef384e8c511696",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }

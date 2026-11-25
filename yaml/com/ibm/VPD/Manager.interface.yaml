@@ -187,6 +187,7 @@ methods:
                 concurrent maintenance flow
       errors:
           - xyz.openbmc_project.Common.Error.InvalidArgument
+          - xyz.openbmc_project.Common.Error.NotAllowed
 
     - name: CollectFRUVPD
       description: >

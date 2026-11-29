@@ -265,6 +265,31 @@ methods:
                 been successfully initiated. It doesn't indicate VPD collection
                 status of the system.
 
+    - name: CollectChassisVPD
+      description: >
+          Method to initiate VPD collection for all FRUs belonging to a
+          specified chassis. In multi-chassis systems, this method allows
+          VPD collection to be initiated for an individual chassis instead
+          of collecting VPD for FRUs across all chassis.
+      parameters:
+          - name: chassisNumber
+            type: uint8
+            description: >
+                Chassis number whose FRUs' VPD needs to be collected. For
+                single-chassis systems where no chassis number is assigned,
+                provide 0.
+      returns:
+          - name: result
+            type: boolean
+            description: >
+                True if collection was successfully initiated for the given
+                chassis, false otherwise. Note: This return value just indicates
+                if the collection has been successfully initiated. It doesn't
+                indicate VPD collection status of the chassis.
+      errors:
+          - xyz.openbmc_project.Common.Error.InvalidArgument
+          - xyz.openbmc_project.Common.Error.InternalFailure
+
     - name: GetParsedVPD
       description: >
           Method to get the parsed VPD for a given FRU.

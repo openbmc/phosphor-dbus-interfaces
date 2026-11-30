@@ -1,0 +1,77 @@
+description: >
+    Identification of an NVMe drive accessible through its basic management
+    interface. Clients must not assume that the optional properties documented
+    below are present on every device.
+properties:
+    - name: ADDRESS
+      type: uint32
+      flags:
+          - readonly
+      description: >
+          I2C address of the basic management interface.
+    - name: BUS
+      type: uint32
+      flags:
+          - readonly
+      description: >
+          I2C bus number of the basic management interface.
+    - name: VendorID
+      type: uint32
+      flags:
+          - readonly
+      description: >
+          PCI vendor ID reported by the drive.
+    - name: VendorName
+      type: string
+      flags:
+          - readonly
+      description: >
+          Vendor name, or an empty string if the vendor ID is unknown.
+    - name: SerialNumber
+      type: string
+      flags:
+          - readonly
+      description: >
+          Serial number reported by the drive.
+    - name: OcpDataFormatGuid
+      type: array[byte]
+      flags:
+          - readonly
+      description: >
+          Optional. OCP data format GUID reported by the drive.
+    - name: MaxPowerWatts
+      type: byte
+      flags:
+          - readonly
+      description: >
+          Optional. Maximum power reported by the drive, in watts.
+    - name: TotalNvmCapacityGB
+      type: uint32
+      flags:
+          - readonly
+      description: >
+          Optional. Total NVM capacity reported by the drive, in gigabytes.
+    - name: FirmwareVersion
+      type: string
+      flags:
+          - readonly
+      description: >
+          Optional. Firmware version reported by the drive.
+    - name: SecurityVersion
+      type: uint64
+      flags:
+          - readonly
+      description: >
+          Optional. Security version reported by the drive.
+    - name: ModelNumber
+      type: string
+      flags:
+          - readonly
+      description: >
+          Optional. Model number reported by the drive.
+    - name: DataFormatVersion
+      type: uint16
+      flags:
+          - readonly
+      description: >
+          Optional. OCP data format version reported by the drive.

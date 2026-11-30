@@ -1,0 +1,16 @@
+description: >
+    Manages discovery of NVMe drives on configured I2C buses.
+methods:
+    - name: ReScan
+      description: >
+          Schedule a scan of all configured NVMe drives. The scan is performed
+          asynchronously after the method returns.
+    - name: ReScanBus
+      description: >
+          Scan the configured NVMe drive on the specified I2C bus. The method
+          fails if the bus is not configured.
+      parameters:
+          - name: Bus
+            type: uint16
+            description: >
+                I2C bus number to scan.

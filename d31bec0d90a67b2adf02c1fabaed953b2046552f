@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94e8c18c_85bf11e0",
+        "filename": "yaml/xyz/openbmc_project/Dump/Entry.events.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001758
+      },
+      "writtenOn": "2026-12-01T19:30:57Z",
+      "side": 1,
+      "message": "\u003e PlatformErrorAtLocation is a good fit, with only the entryID argument missing.\n\nWhy do you need entryID ?\n\n\u003e Rename it to PlatformCrashdump to align with the spec naming.\n\nWhich spec naming are you referring here ?",
+      "parentUuid": "bdaf4085_a4dc147c",
+      "revId": "d31bec0d90a67b2adf02c1fabaed953b2046552f",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0f8217c_2973fe9f",
         "filename": "yaml/xyz/openbmc_project/Dump/Entry.events.yaml",
         "patchSetId": 4

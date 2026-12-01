@@ -1,0 +1,72 @@
+version: 1.0.0
+
+errors:
+    - name: PostPackageRepairFailed
+      severity: critical
+      errno: EIO
+      metadata:
+          - name: MemoryLocation
+            description: >
+                The location of the memory being repaired, such as the silkscreen
+                label of the DIMM slot.
+            type: string
+            primary: true
+          - name: Socket
+            description: The processor socket of the repaired memory.
+            type: uint64
+          - name: Channel
+            description: The memory channel of the repaired memory.
+            type: uint64
+          - name: Bank
+            description: The bank of the repaired row.
+            type: uint64
+          - name: Row
+            description: The repaired row.
+            type: uint64
+          - name: Column
+            description: The column of the repaired row.
+            type: uint64
+          - name: RepairType
+            description: >
+                The type of repair, either "BootTime" or "RunTime".
+            type: string
+            primary: true
+      en:
+          description: A memory post package repair has failed.
+          message:
+              "{RepairType} post package repair failed on {MemoryLocation}."
+          resolution: Replace the memory if the repair continues to fail.
+
+events:
+    - name: PostPackageRepairSucceeded
+      metadata:
+          - name: MemoryLocation
+            description: >
+                The location of the memory being repaired, such as the silkscreen
+                label of the DIMM slot.
+            type: string
+            primary: true
+          - name: Socket
+            description: The processor socket of the repaired memory.
+            type: uint64
+          - name: Channel
+            description: The memory channel of the repaired memory.
+            type: uint64
+          - name: Bank
+            description: The bank of the repaired row.
+            type: uint64
+          - name: Row
+            description: The repaired row.
+            type: uint64
+          - name: Column
+            description: The column of the repaired row.
+            type: uint64
+          - name: RepairType
+            description: >
+                The type of repair, either "BootTime" or "RunTime".
+            type: string
+            primary: true
+      en:
+          description: A memory post package repair has succeeded.
+          message:
+              "{RepairType} post package repair succeeded on {MemoryLocation}."

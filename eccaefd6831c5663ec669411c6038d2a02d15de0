@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67e3df1_770045bf",
+        "filename": "yaml/com/ibm/VPD/Manager.interface.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000522
+      },
+      "writtenOn": "2026-12-02T10:32:37Z",
+      "side": 1,
+      "message": "The name suggest that it will collect the VPD of chassis, can be misleading unless the description is referred to.\nSuggestion: Can we extend the same philosophy here as in CollectAllFRUVPD, something like \"CollectAllFruVpdByChassis\"?",
+      "revId": "eccaefd6831c5663ec669411c6038d2a02d15de0",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd1814c_4bc4e55c",
+        "filename": "yaml/com/ibm/VPD/Manager.interface.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000522
+      },
+      "writtenOn": "2026-12-02T10:32:37Z",
+      "side": 1,
+      "message": "ChassisId, to be aligned with terminology being used for chassis with id\u0027s?",
+      "revId": "eccaefd6831c5663ec669411c6038d2a02d15de0",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d1fa3e_0e01dccc",
+        "filename": "yaml/com/ibm/VPD/Manager.interface.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000522
+      },
+      "writtenOn": "2026-12-02T10:32:37Z",
+      "side": 1,
+      "message": "Please add that to get the confirmation about collection status, refer the property published under each FRU.",
+      "revId": "eccaefd6831c5663ec669411c6038d2a02d15de0",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}

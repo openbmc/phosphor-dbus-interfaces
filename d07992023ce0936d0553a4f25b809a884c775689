@@ -141,6 +141,24 @@
       "parentUuid": "c2ccf3b6_93e12173",
       "revId": "d07992023ce0936d0553a4f25b809a884c775689",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d33a9292_244eff23",
+        "filename": "yaml/xyz/openbmc_project/Inventory/Item/NetworkInterface.interface.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002520
+      },
+      "writtenOn": "2026-12-02T12:11:47Z",
+      "side": 1,
+      "message": "Thanks @alexander.hansen@9elements.com, that makes sense. I\u0027ll drop MACAddress2 and handle this in EM instead.\n\nThe EM change uses Exposes to create a child object for each NIC under the board. Each object exposes the existing NetworkInterface interface with its own MACAddress. Name stays in the EM configuration to name the child object; no new properties are added to the inventory interface.\n\nFor placement, I\u0027d propose using child objects for NetworkInterface consistently, including boards with only one NIC. There are existing configs that expose it directly on the board, so we\u0027d still need to agree on how to transition those.\n\nI\u0027ve posted the EM implementation in [97929](https://gerrit.openbmc.org/c/openbmc/entity-manager/+/97929) and the corresponding platform configuration update in [97928](https://gerrit.openbmc.org/c/openbmc/openbmc/+/97928). Could you take a look and let me know if this matches what you had in mind?",
+      "parentUuid": "7acaebcc_b69c813b",
+      "revId": "d07992023ce0936d0553a4f25b809a884c775689",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }

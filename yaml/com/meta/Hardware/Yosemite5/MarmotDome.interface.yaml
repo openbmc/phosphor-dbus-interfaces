@@ -1,0 +1,38 @@
+description: >
+    This interface is not meant to be instantiated directly. It defines the
+    supported hardware devices specific to the Yosemite5 Marmot Dome
+    motherboard.
+
+enumerations:
+    - name: SPI
+      description: >
+          The compatible hardware strings for the SPI flash on Yosemite5 Marmot
+          Dome.
+      values:
+          - name: Host
+
+    - name: CPLD
+      description: >
+          The compatible hardware strings for the CPLD on Yosemite5 Marmot Dome.
+      values:
+          - name: LCMXO3D_9400HC_mb
+
+    - name: VR
+      description: >
+          The compatible hardware strings for the VR on Yosemite5 Marmot Dome.
+      values:
+          - name: MP2869A_pvddcr_cpu0
+          - name: MP29612A_pvddcr_cpu1
+          - name: MP29612A_pvddcr_soc
+          - name: MP9945_pvdd18_s5
+          - name: MPQ82D00_socamm_e
+          - name: MPQ82D00_socamm_n
+          - name: MPQ82D00_socamm_s
+          - name: MPQ82D00_socamm_w
+          - name: MPQ82D00_vdd_33_s5
+          - name: MPQ82D00_vddio_p5v_mem0
+          - name: MPQ82D00_vddio_p5v_mem1
+          - name: RAA229639_pvddcr_cpu0
+          - name: RAA229640_pvddcr_cpu1
+          - name: RAA229640_pvddcr_soc
+          - name: TDA38640A_pvdd18_s5

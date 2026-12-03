@@ -16,6 +16,24 @@
       "message": "A related proposal for a network adapter\u0027s own LLDP agent is in [93967](https://gerrit.openbmc.org/c/openbmc/phosphor-dbus-interfaces/+/93967), and I asked there whether the two could share one read-only TLVs interface.",
       "revId": "f41aa0b8784ab4bde391bf4d0f7dd66b79879748",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d22efb8_17cdfb85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002790
+      },
+      "writtenOn": "2026-12-03T07:47:24Z",
+      "side": 1,
+      "message": "@ugoldfeld@nvidia.com, could you rebase this onto [93967](https://gerrit.openbmc.org/c/openbmc/phosphor-dbus-interfaces/+/93967) and drop ROTLVs in favor of its TLVs interface? Also, since lldpd can enable receive and transmit separately, would [93966](https://gerrit.openbmc.org/c/openbmc/phosphor-dbus-interfaces/+/93966) `Network.LLDP.Configuration` work in place of `Settings`, so the BMC and a network adapter turn their agent on and off the same way?",
+      "parentUuid": "89528767_d619d456",
+      "revId": "f41aa0b8784ab4bde391bf4d0f7dd66b79879748",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }

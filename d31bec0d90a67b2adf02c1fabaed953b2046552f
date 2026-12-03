@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d30b80d_660f1525",
+        "filename": "yaml/xyz/openbmc_project/Dump/Entry.events.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-03T20:17:40Z",
+      "side": 1,
+      "message": "Reading the discussion here but my comment is on EntryID.\n\nThe current \"description\" does not give me enough information to go on.  I don\u0027t know what an \"ID\" is or what \"Entry\" we are talking about.\n\nBased on this discussion in this chain, it seems like you\u0027re referring to a phosphor-debug-collector managed crashdump.  In that case, why isn\u0027t this an object_path to point to the phosphor-debug-collector dbus path?",
+      "parentUuid": "22bed068_e93bbce0",
+      "revId": "d31bec0d90a67b2adf02c1fabaed953b2046552f",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0f8217c_2973fe9f",
         "filename": "yaml/xyz/openbmc_project/Dump/Entry.events.yaml",
         "patchSetId": 4

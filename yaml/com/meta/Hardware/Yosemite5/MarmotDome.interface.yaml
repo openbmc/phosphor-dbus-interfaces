@@ -28,6 +28,9 @@ enumerations:
       description: >
           The compatible hardware strings for the VR on Yosemite5 Marmot Dome.
       values:
+          - name: MAX20912_pvddcr_cpu1
+          - name: MAX20912_pvddcr_soc
+          - name: MAX20916_pvddcr_cpu0
           - name: MP2869A_pvddcr_cpu0
           - name: MP29612A_pvddcr_cpu1
           - name: MP29612A_pvddcr_soc

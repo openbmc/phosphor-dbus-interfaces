@@ -54,6 +54,7 @@ methods:
                 UserEnabled              -> user enabled state(boolean)
                 PasswordExpiration -> password expiration Epoch time(uint64)
                 UserPasswordExpired -> user password expired state(boolean)
+                UserType -> type of the user, a UserType value(string)
       errors:
           - xyz.openbmc_project.Common.Error.InsufficientPermission
           - xyz.openbmc_project.Common.Error.InvalidArgument
@@ -185,6 +186,13 @@ enumerations:
                 Indicates whether the user password is expired. When set to
                 true, the user will be required to change the password on next
                 login. This property is optional.
+          - name: UserType
+            description: >
+                Type of the user to be added, as the string form of a UserType
+                value, for example
+                "xyz.openbmc_project.User.Manager.UserType.Bootstrap". Only
+                Internal and Bootstrap users can be created. This property is
+                optional; Internal is used when it is not specified.
     - name: UserType
       description: Indicates the authentication backend of the user.
       values:

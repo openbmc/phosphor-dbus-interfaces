@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d95a29_fcb133b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002977
+      },
+      "writtenOn": "2026-12-06T15:18:19Z",
+      "side": 1,
+      "message": "Thanks @patrick@stwcx.xyz\nReworked in PS9: Bootstrap is now a UserType value and the separate\nBootStrapAccount property is dropped.\n\nThanks @vijaysankarr@ami.com\nThe bootstrap account stays a local account. phosphor-user-manager\nwill set UserType\u003dBootstrap for bootstrap accounts and keep Internal\nfor all other local users. GetUserInfo keeps RemoteUser\u003dfalse for it.\n\nThanks @vernon.mauery@gmail.com\nBootstrap marks that extra behavior. In user-manager I am planning to\nkeep these accounts in a \"bootstrap\" Linux group (like priv-* for\nprivilege), so they are deleted on service restart and keep their type\non rename. Host reset cleanup will be done in ipmid.",
+      "revId": "874eaa508bff059f4d5f3831e85d5fcf625ba263",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}

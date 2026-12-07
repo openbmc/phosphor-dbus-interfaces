@@ -171,6 +171,27 @@ paths:
                 The total number of read requests dropped on a PCIe port since
                 reset because completion credits were exhausted.
             value: pcie/completion_credit_exhaustion_drops
+          - name: PCIeFramingErrorCount
+            description: >
+                The total number of framing errors that caused a PCIe port to
+                transition from L0 to the recovery state since reset.
+            value: pcie/framing_error_count
+          - name: PCIeInboundCompletionTLPBytes
+            description: >
+                The total data payload in bytes transferred through inbound
+                completion transaction layer packets (TLPs) on a PCIe port since
+                reset.
+            value: pcie/inbound_completion_tlp_bytes
+          - name: PCIeInboundCompletionTLPCount
+            description: >
+                The total number of inbound completion transaction layer packets
+                (TLPs) on a PCIe port since reset.
+            value: pcie/inbound_completion_tlp_count
+          - name: PCIeLinkDownCount
+            description: >
+                The total number of times a PCIe port link went down since reset
+                because the link error recovery process failed.
+            value: pcie/link_down_count
           - name: PCIeNPCreditExhaustionDrops
             description: >
                 The total number of read requests dropped on a PCIe port since
@@ -214,6 +235,11 @@ paths:
                 The total number of read requests dropped on a PCIe port since
                 reset because no tag was available.
             value: pcie/tag_unavailability_drops
+          - name: PCIeTrainingSequenceErrorCount
+            description: >
+                The total number of training sequence errors that caused a PCIe
+                port to transition from L0 to the recovery state since reset.
+            value: pcie/training_sequence_error_count
           - name: NICTXBytes
             description: >
                 The total number of bytes transmitted on a port since reset.

@@ -187,6 +187,12 @@ paths:
                 The total number of inbound completion transaction layer packets
                 (TLPs) on a PCIe port since reset.
             value: pcie/inbound_completion_tlp_count
+          - name: PCIeLaneCDRErrorCount
+            description: >
+                The total number of clock data recovery (CDR) errors on a lane
+                of a PCIe port since reset. The lane number is appended to the
+                path, for example pcie/cdr_error_count/lane_0 for lane 0.
+            value: pcie/cdr_error_count/lane_
           - name: PCIeLinkDownCount
             description: >
                 The total number of times a PCIe port link went down since reset

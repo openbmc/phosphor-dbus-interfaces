@@ -58,6 +58,30 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'com/ibm/VPD/Collection__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/com/ibm/VPD/Collection.interface.yaml',
+    ],
+    output: ['com.ibm.vpd.collection.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'com/ibm/VPD/Collection',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+
 generated_markdown += custom_target(
     'com/ibm/VPD/Manager__markdown'.underscorify(),
     input: [
@@ -80,5 +104,29 @@ generated_markdown += custom_target(
     install: should_generate_markdown,
     install_dir: [inst_markdown_dir / sdbusplus_current_path],
     build_by_default: should_generate_markdown,
+)
+
+generated_varlink += custom_target(
+    'com/ibm/VPD/Manager__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/com/ibm/VPD/Manager.interface.yaml',
+    ],
+    output: ['com.ibm.vpd.manager.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'com/ibm/VPD/Manager',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
 )
 

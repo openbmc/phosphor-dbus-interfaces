@@ -28,3 +28,27 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'com/google/gbmc/Hoth__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/com/google/gbmc/Hoth.interface.yaml',
+    ],
+    output: ['com.google.gbmc.hoth.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'com/google/gbmc/Hoth',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+

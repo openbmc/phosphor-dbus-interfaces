@@ -27,3 +27,27 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'org/freedesktop/DBus/ObjectManager__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/org/freedesktop/DBus/ObjectManager.interface.yaml',
+    ],
+    output: ['org.freedesktop.dbus.objectmanager.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'org/freedesktop/DBus/ObjectManager',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+

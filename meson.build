@@ -8,6 +8,7 @@ project(
         'warning_level=3',
         'werror=true',
         'generate_md=' + (meson.is_subproject() ? 'false' : 'true'),
+        'generate_varlink=' + (meson.is_subproject() ? 'false' : 'true'),
     ],
     version: '1.0.0',
 )
@@ -65,6 +66,7 @@ endforeach
 should_generate_cpp = true
 should_generate_markdown = get_option('generate_md')
 should_generate_registry = true
+should_generate_varlink = get_option('generate_varlink')
 
 # Source the generated meson files.
 subdir('gen')

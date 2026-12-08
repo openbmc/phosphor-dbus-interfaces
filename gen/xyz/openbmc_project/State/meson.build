@@ -76,6 +76,30 @@ generated_registry += custom_target(
     build_by_default: should_generate_registry,
 )
 
+generated_varlink += custom_target(
+    'xyz/openbmc_project/State/BMC__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/State/BMC.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.state.bmc.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/State/BMC',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+
 generated_markdown += custom_target(
     'xyz/openbmc_project/State/BMCRedundancy__markdown'.underscorify(),
     input: [
@@ -98,6 +122,30 @@ generated_markdown += custom_target(
     install: should_generate_markdown,
     install_dir: [inst_markdown_dir / sdbusplus_current_path],
     build_by_default: should_generate_markdown,
+)
+
+generated_varlink += custom_target(
+    'xyz/openbmc_project/State/BMCRedundancy__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/State/BMCRedundancy.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.state.bmcredundancy.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/State/BMCRedundancy',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
 )
 
 generated_markdown += custom_target(
@@ -221,6 +269,30 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'xyz/openbmc_project/State/Chassis__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/State/Chassis.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.state.chassis.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/State/Chassis',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+
 generated_markdown += custom_target(
     'xyz/openbmc_project/State/Drive__markdown'.underscorify(),
     input: [
@@ -243,6 +315,30 @@ generated_markdown += custom_target(
     install: should_generate_markdown,
     install_dir: [inst_markdown_dir / sdbusplus_current_path],
     build_by_default: should_generate_markdown,
+)
+
+generated_varlink += custom_target(
+    'xyz/openbmc_project/State/Drive__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/State/Drive.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.state.drive.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/State/Drive',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
 )
 
 generated_markdown += custom_target(
@@ -366,6 +462,30 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'xyz/openbmc_project/State/Host__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/State/Host.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.state.host.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/State/Host',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+
 generated_markdown += custom_target(
     'xyz/openbmc_project/State/LockOut__markdown'.underscorify(),
     input: [
@@ -486,6 +606,30 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'xyz/openbmc_project/State/PowerOnHours__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/State/PowerOnHours.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.state.poweronhours.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/State/PowerOnHours',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+
 generated_markdown += custom_target(
     'xyz/openbmc_project/State/Pump__markdown'.underscorify(),
     input: [
@@ -604,6 +748,30 @@ generated_markdown += custom_target(
     install: should_generate_markdown,
     install_dir: [inst_markdown_dir / sdbusplus_current_path],
     build_by_default: should_generate_markdown,
+)
+
+generated_varlink += custom_target(
+    'xyz/openbmc_project/State/ScheduledHostTransition__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/State/ScheduledHostTransition.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.state.scheduledhosttransition.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/State/ScheduledHostTransition',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
 )
 
 generated_markdown += custom_target(
@@ -773,5 +941,29 @@ generated_registry += custom_target(
     install: should_generate_registry,
     install_dir: [inst_registry_dir / sdbusplus_current_path],
     build_by_default: should_generate_registry,
+)
+
+generated_varlink += custom_target(
+    'xyz/openbmc_project/State/Watchdog__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/State/Watchdog.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.state.watchdog.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/State/Watchdog',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
 )
 

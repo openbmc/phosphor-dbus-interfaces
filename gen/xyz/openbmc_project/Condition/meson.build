@@ -27,3 +27,27 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'xyz/openbmc_project/Condition/HostFirmware__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/Condition/HostFirmware.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.condition.hostfirmware.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/Condition/HostFirmware',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+

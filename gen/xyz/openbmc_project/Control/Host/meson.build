@@ -18,6 +18,7 @@ generated_sources += custom_target(
         'server.cpp',
         'aserver.hpp',
         'client.hpp',
+        'varlink.hpp',
     ],
     depend_files: sdbusplusplus_depfiles,
     command: [
@@ -39,6 +40,7 @@ generated_sources += custom_target(
         get_option('includedir') / sdbusplus_current_path,
         get_option('includedir') / sdbusplus_current_path,
         false,
+        get_option('includedir') / sdbusplus_current_path,
         get_option('includedir') / sdbusplus_current_path,
         get_option('includedir') / sdbusplus_current_path,
     ],
@@ -69,6 +71,30 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'xyz/openbmc_project/Control/Host/NMI__varlink'.underscorify(),
+    input: [
+        '../../../../../yaml/xyz/openbmc_project/Control/Host/NMI.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.control.host.nmi.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../../yaml',
+        'xyz/openbmc_project/Control/Host/NMI',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+
 generated_markdown += custom_target(
     'xyz/openbmc_project/Control/Host/TurboAllowed__markdown'.underscorify(),
     input: [
@@ -91,5 +117,29 @@ generated_markdown += custom_target(
     install: should_generate_markdown,
     install_dir: [inst_markdown_dir / sdbusplus_current_path],
     build_by_default: should_generate_markdown,
+)
+
+generated_varlink += custom_target(
+    'xyz/openbmc_project/Control/Host/TurboAllowed__varlink'.underscorify(),
+    input: [
+        '../../../../../yaml/xyz/openbmc_project/Control/Host/TurboAllowed.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.control.host.turboallowed.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../../yaml',
+        'xyz/openbmc_project/Control/Host/TurboAllowed',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
 )
 

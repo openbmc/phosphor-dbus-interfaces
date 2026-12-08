@@ -63,6 +63,30 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'xyz/openbmc_project/Sensor/Accuracy__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/Sensor/Accuracy.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.sensor.accuracy.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/Sensor/Accuracy',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+
 generated_markdown += custom_target(
     'xyz/openbmc_project/Sensor/Device__markdown'.underscorify(),
     input: [
@@ -109,6 +133,30 @@ generated_markdown += custom_target(
     install: should_generate_markdown,
     install_dir: [inst_markdown_dir / sdbusplus_current_path],
     build_by_default: should_generate_markdown,
+)
+
+generated_varlink += custom_target(
+    'xyz/openbmc_project/Sensor/Purpose__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/Sensor/Purpose.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.sensor.purpose.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/Sensor/Purpose',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
 )
 
 generated_markdown += custom_target(
@@ -184,6 +232,30 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'xyz/openbmc_project/Sensor/Type__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/Sensor/Type.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.sensor.type.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/Sensor/Type',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+
 generated_markdown += custom_target(
     'xyz/openbmc_project/Sensor/Value__markdown'.underscorify(),
     input: [
@@ -208,6 +280,30 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'xyz/openbmc_project/Sensor/Value__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/Sensor/Value.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.sensor.value.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/Sensor/Value',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+
 generated_markdown += custom_target(
     'xyz/openbmc_project/Sensor/ValueMutability__markdown'.underscorify(),
     input: [
@@ -230,5 +326,29 @@ generated_markdown += custom_target(
     install: should_generate_markdown,
     install_dir: [inst_markdown_dir / sdbusplus_current_path],
     build_by_default: should_generate_markdown,
+)
+
+generated_varlink += custom_target(
+    'xyz/openbmc_project/Sensor/ValueMutability__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/xyz/openbmc_project/Sensor/ValueMutability.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.sensor.valuemutability.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'xyz/openbmc_project/Sensor/ValueMutability',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
 )
 

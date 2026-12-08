@@ -26,8 +26,24 @@ default. Other interfaces can be enabled by meson options:
 
 Example: `meson builddir -Ddata_com_ibm=true && ninja -C builddir`
 
+## Varlink
+
+In addition to the D-Bus bindings, [Varlink bindings][] are generated for every
+interface:
+
+- `<interface path>/varlink.hpp` - a C++ adaptor to expose an
+  `sdbusplus::aserver` object over a Varlink socket, and a typed Varlink client.
+  These are always generated and installed alongside the other headers.
+- `<varlink interface name>.varlink` - the Varlink interface description (ex.
+  `xyz.openbmc-project.logging.entry.varlink` for
+  `xyz.openbmc_project.Logging.Entry`), installed into `share/varlink`. These
+  are controlled by the `generate_varlink` option (`-Dgenerate_varlink=false`
+  to disable), which defaults to enabled except when built as a subproject.
+
 ## References
 
 [sdbusplus binding generation tool sdbus++]:
   https://github.com/openbmc/sdbusplus/blob/master/README.md#binding-generation-tool
+[Varlink bindings]:
+  https://github.com/openbmc/sdbusplus/blob/master/docs/varlink.md
 [requirements and expectations]: requirements.md

@@ -63,6 +63,30 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'xyz/openbmc_project/Association__varlink'.underscorify(),
+    input: [
+        '../../../yaml/xyz/openbmc_project/Association.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.association.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../yaml',
+        'xyz/openbmc_project/Association',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+
 generated_markdown += custom_target(
     'xyz/openbmc_project/Certs__markdown'.underscorify(),
     input: [
@@ -279,6 +303,30 @@ generated_markdown += custom_target(
     install: should_generate_markdown,
     install_dir: [inst_markdown_dir / sdbusplus_current_path],
     build_by_default: should_generate_markdown,
+)
+
+generated_varlink += custom_target(
+    'xyz/openbmc_project/ObjectMapper__varlink'.underscorify(),
+    input: [
+        '../../../yaml/xyz/openbmc_project/ObjectMapper.interface.yaml',
+    ],
+    output: ['xyz.openbmc-project.objectmapper.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../yaml',
+        'xyz/openbmc_project/ObjectMapper',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
 )
 
 generated_markdown += custom_target(

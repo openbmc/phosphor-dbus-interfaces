@@ -53,6 +53,30 @@ generated_markdown += custom_target(
     build_by_default: should_generate_markdown,
 )
 
+generated_varlink += custom_target(
+    'org/open_power/OCC/PassThrough__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/org/open_power/OCC/PassThrough.interface.yaml',
+    ],
+    output: ['org.open-power.occ.passthrough.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'org/open_power/OCC/PassThrough',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
+)
+
 generated_markdown += custom_target(
     'org/open_power/OCC/Status__markdown'.underscorify(),
     input: [
@@ -75,5 +99,29 @@ generated_markdown += custom_target(
     install: should_generate_markdown,
     install_dir: [inst_markdown_dir / sdbusplus_current_path],
     build_by_default: should_generate_markdown,
+)
+
+generated_varlink += custom_target(
+    'org/open_power/OCC/Status__varlink'.underscorify(),
+    input: [
+        '../../../../yaml/org/open_power/OCC/Status.interface.yaml',
+    ],
+    output: ['org.open-power.occ.status.varlink'],
+    depend_files: sdbusplusplus_depfiles,
+    command: [
+        sdbuspp_gen_meson_prog,
+        '--command',
+        'varlink',
+        '--output',
+        meson.current_build_dir(),
+        '--tool',
+        sdbusplusplus_prog,
+        '--directory',
+        meson.current_source_dir() / '../../../../yaml',
+        'org/open_power/OCC/Status',
+    ],
+    install: should_generate_varlink,
+    install_dir: [inst_varlink_dir],
+    build_by_default: should_generate_varlink,
 )
 

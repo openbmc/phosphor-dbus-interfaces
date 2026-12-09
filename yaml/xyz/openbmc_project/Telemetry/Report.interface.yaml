@@ -9,7 +9,7 @@ methods:
           The Update method is defined for the on demand metric report update.
           It triggers update of the Readings property. If ReportingType is not
           set to OnRequest then method does nothing.
-    - name: SetReadingProperties
+    - name: SetReportingProperties
       description: >
           Performs safe modification of ReportingType and Interval properties
           from this interface with additional checking if provided pair of

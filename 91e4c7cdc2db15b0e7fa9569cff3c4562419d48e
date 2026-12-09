@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d53028_ed148637",
+        "filename": "yaml/xyz/openbmc_project/NvmeDevice.interface.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-09T03:06:02Z",
+      "side": 1,
+      "message": "What is this??  None of these properties are how we do dbus.  There is no such thing as an \"optional\" property.",
+      "revId": "91e4c7cdc2db15b0e7fa9569cff3c4562419d48e",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80168adb_63837f14",
+        "filename": "yaml/xyz/openbmc_project/NvmeDeviceManager.interface.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-09T03:06:02Z",
+      "side": 1,
+      "message": "I don\u0027t know what this is, but a new top-level interface for NVMe drives (or a \"manager\") is certainly not going to happen.\n\nWhat are you trying to accomplish?  Is there a design here?",
+      "revId": "91e4c7cdc2db15b0e7fa9569cff3c4562419d48e",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}

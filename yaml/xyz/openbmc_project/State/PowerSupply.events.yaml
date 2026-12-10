@@ -1,0 +1,49 @@
+version: 1.0.0
+
+errors:
+    - name: PowerSupplyFailed
+      severity: critical
+      metadata:
+          - name: PowerSupplyName
+            description: The name or identifier of the power supply.
+            type: object_path
+            primary: true
+      errno: EIO
+      redfish-mapping: Power.PowerSupplyFailed
+
+    - name: PowerSupplyGroupCritical
+      severity: critical
+      metadata:
+          - name: PowerSupplyGroup
+            description: The name or identifier of the power supply group.
+            type: object_path
+            primary: true
+      errno: EIO
+      redfish-mapping: Power.PowerSupplyGroupCritical
+
+    - name: PowerSupplyGroupWarning
+      severity: warning
+      metadata:
+          - name: PowerSupplyGroup
+            description: The name or identifier of the power supply group.
+            type: object_path
+            primary: true
+      errno: EIO
+      redfish-mapping: Power.PowerSupplyGroupWarning
+
+events:
+    - name: PowerSupplyRestored
+      metadata:
+          - name: PowerSupplyName
+            description: The name or identifier of the power supply.
+            type: object_path
+            primary: true
+      redfish-mapping: Power.PowerSupplyRestored
+
+    - name: PowerSupplyGroupNormal
+      metadata:
+          - name: PowerSupplyGroup
+            description: The name or identifier of the power supply group.
+            type: object_path
+            primary: true
+      redfish-mapping: Power.PowerSupplyGroupNormal

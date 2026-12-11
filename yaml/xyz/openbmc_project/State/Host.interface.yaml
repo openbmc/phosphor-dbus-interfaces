@@ -37,6 +37,18 @@ properties:
       description: >
           A property to define restart cause of a host.
 
+    - name: LastResetTime
+      type: uint64
+      default: 0
+      description: >
+          The last time at which the host came out of a reset or was powered on,
+          in epoch time, in milliseconds. A value of 0 indicates the time is not
+          known. This is updated by the host state manager or by platform code
+          that monitors the host power and reset signals. It is intended for
+          systems where the chassis power state does not follow the host power
+          state, so the chassis LastStateChangeTime cannot be used to tell when
+          the host was last reset.
+
 enumerations:
     - name: Transition
       description: >

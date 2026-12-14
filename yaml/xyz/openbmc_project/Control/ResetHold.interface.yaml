@@ -1,0 +1,11 @@
+description: >
+    Implement to provide hardware reset hold and release control.
+
+methods:
+    - name: Hold
+      description: >
+          Assert and hold the target in hardware reset.
+
+    - name: Release
+      description: >
+          Release the target from hardware reset.

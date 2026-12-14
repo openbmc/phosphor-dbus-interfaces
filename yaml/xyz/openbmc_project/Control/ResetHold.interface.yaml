@@ -1,0 +1,19 @@
+description: >
+    Implement to provide hardware reset hold and release control.
+
+methods:
+    - name: Hold
+      description: >
+          Assert and hold the target in hardware reset.
+      errors:
+          - xyz.openbmc_project.Common.Error.InvalidArgument
+          - xyz.openbmc_project.Common.Error.NotAllowed
+          - xyz.openbmc_project.Common.Error.Unavailable
+
+    - name: Release
+      description: >
+          Release the target from hardware reset.
+      errors:
+          - xyz.openbmc_project.Common.Error.InvalidArgument
+          - xyz.openbmc_project.Common.Error.NotAllowed
+          - xyz.openbmc_project.Common.Error.Unavailable

@@ -30,6 +30,17 @@ properties:
           supported by this port. A value of 0 indicates that the value for this
           property is not known at this time (because, for example, the port is
           inactive).
+    - name: ActiveWidth
+      type: size
+      default: maxint
+      description: >
+          The number of lanes, phys, or other physical transport links that are
+          currently active on this port. Unlike Width, which reports the links
+          the port contains, this reports the links in use. The default value
+          indicates the property is not supported by this port. A value of 0
+          indicates that the value for this property is not known at this time
+          (because, for example, the port is inactive). Maps to the Redfish Port
+          "ActiveWidth" property.
     - name: MaxSpeed
       type: uint64
       default: maxint

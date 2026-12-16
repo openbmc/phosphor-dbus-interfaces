@@ -1,0 +1,23 @@
+description: >
+    Provides a method to retrieve the console log files retained by the BMC as a
+    single compressed archive. There is one archive for the system, holding
+    every console log file found, so the method takes no console argument.
+
+    The archive is transient. It exists only for the download that asked for it,
+    and the BMC retains no archive between requests.
+
+methods:
+    - name: GetLog
+      description: >
+          Returns a file descriptor to a compressed archive of the console log
+          files. The consumer can use this descriptor to read the archive.
+      returns:
+          - name: fd
+            type: unixfd
+            description: >
+                The file descriptor to the tar.gz archive.
+      errors:
+          - xyz.openbmc_project.Console.LogArchive.Error.NoLogFilesFound
+          - xyz.openbmc_project.Common.File.Error.Open
+          - xyz.openbmc_project.Common.File.Error.Read
+          - xyz.openbmc_project.Common.File.Error.Write

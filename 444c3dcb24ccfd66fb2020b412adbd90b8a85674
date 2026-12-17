@@ -16,6 +16,24 @@
       "message": "do you have any design doc for adding multiple LDAP servers support?",
       "revId": "444c3dcb24ccfd66fb2020b412adbd90b8a85674",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4506eea4_79f9ee1b",
+        "filename": "yaml/xyz/openbmc_project/User/Ldap/Create.interface.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-17T21:57:39Z",
+      "side": 1,
+      "message": "Is this really a big enough change to warrant a \"design doc\"?  If so, it probably belongs in the user-manager documentation.\n\nThere is already a topic ready to go with all the changes.",
+      "parentUuid": "51a3079c_ca175c17",
+      "revId": "444c3dcb24ccfd66fb2020b412adbd90b8a85674",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }

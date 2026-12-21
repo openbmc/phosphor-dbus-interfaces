@@ -28,3 +28,11 @@ properties:
       description: >
           if true then DHCP option 12 is enabled i.e machine`s hostname will be
           sent to the DHCP server.
+    - name: GatewayEnabled
+      type: boolean
+      default: true
+      description: >
+          if true then the default gateway received from the DHCP server will
+          be used (systemd-networkd UseGateway). If false the gateway received
+          from the DHCP server is ignored and a statically configured gateway
+          is kept, so static and DHCP configuration can coexist.

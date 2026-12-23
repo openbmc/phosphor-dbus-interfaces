@@ -1,0 +1,20 @@
+description: >
+    This interface is never intended to be instantiated, but is used to define
+    devices for BaliIsland.
+
+enumerations:
+    - name: CPLD
+      description: >
+          The compatible hardware strings for the CPLD on BaliIsland.
+      values:
+          - name: LCMXO3D_9400_linking_bd
+
+    - name: Boards
+      description: >
+          The compatible hardware strings for the Boards on BaliIsland.
+      values:
+          - name: SCM
+          - name: SMM
+          - name: PDB
+          - name: Fan
+          - name: Linking_BD

@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc55bfe_69a49872",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000401
+      },
+      "writtenOn": "2026-12-23T09:06:09Z",
+      "side": 1,
+      "message": "Please also state explicitly what the target is - the dbus object that implements this interface (?). Also, state that the reset mechanism is implementation-defined (e.g., a GPIO line).",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "bccb5c490d66d2f773906dd6043654036bb5954e",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e632bafb_662e5e3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000401
+      },
+      "writtenOn": "2026-12-23T09:06:09Z",
+      "side": 1,
+      "message": "Should also mention that this will be kept asserted until Release() is called?",
+      "range": {
+        "startLine": 13,
+        "startChar": 13,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "bccb5c490d66d2f773906dd6043654036bb5954e",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0096196f_c16839e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000401
+      },
+      "writtenOn": "2026-12-23T09:06:09Z",
+      "side": 1,
+      "message": "Also state what happens when Hold() is called on an already-held target - if it is a no-op or an error needs to be defined.",
+      "revId": "bccb5c490d66d2f773906dd6043654036bb5954e",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935bcd02_a5eb9ac3",
+        "filename": "yaml/xyz/openbmc_project/Control/ResetHold.interface.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000401
+      },
+      "writtenOn": "2026-12-23T09:06:09Z",
+      "side": 1,
+      "message": "Should there be a \"NotAllowed\" or similar error as well?",
+      "revId": "bccb5c490d66d2f773906dd6043654036bb5954e",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
